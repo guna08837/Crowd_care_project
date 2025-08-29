@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CrowdCare — Certificates</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .cert-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: flex-start;
+      margin-top: 2rem;
+    }
+    .certificate-card {
+      background: #fffbe6;
+      border: 4px solid #e0c97f;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 2rem 2.5rem;
+      min-width: 340px;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .certificate-card .seal {
+      font-size: 2.5rem;
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fffbe6;
+      border-radius: 50%;
+      border: 3px solid #e0c97f;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .certificate-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #bfa14a;
+      letter-spacing: 1px;
+    }
+    .certificate-name {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    .certificate-date {
+      color: #888;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+    .btn.small {
+      background: #bfa14a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 1.1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn.small:hover {
+      background: #a88c36;
+    }
+  </style>
+</head>
+<body class="page">
+  <div class="app">
+    <header class="header">
+      <div class="brand"><img src="/images/logo.jpg" alt="logo"><h1>CrowdCare</h1></div>
+      <nav>
+        <a href="/user_dashboard.html">Dashboard</a>
+        <a href="/certificate.html" class="active">Certificates</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </nav>
+    </header>
+
+    <div class="page">
+      <aside class="sidebar">
+        <div class="user">
+          <div class="avatar">🏅</div>
+          <div>
+            <div class="brand-name">You</div>
+            <div class="muted">Certificates</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="card">
+          <h3>Your Certificates</h3>
+          <div id="certList" class="cert-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    async function loadCerts(){
+      const user = JSON.parse(localStorage.getItem('crowdcare_user')||'null');
+      if(!user) { location.href='/login.html'; return; }
+      const res = await fetch(`/api/certificate/user/${user.id}`);
+      const rows = res.ok ? await res.json() : [];
+      const el = document.getElementById('certList');
+      el.innerHTML = rows.length ? rows.map(c => `
+        <div class="certificate-card">
+          <div class="seal">🎖️</div>
+          <div class="certificate-title">Certificate of Achievement</div>
+          <div class="certificate-name">${c.certificate_name}</div>
+          <div class="certificate-date">Issued on: ${c.issued_date}</div>
+          <a class="btn small" href="/api/certificate/download/${c.id}">Download</a>
+        </div>
+      `).join('') : '<div class="muted">No certificates yet</div>';
+    }
+    loadCerts();
+  </script>
+</body>
+</html>

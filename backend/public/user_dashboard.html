@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CrowdCare — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page page-user-dashboard">
+  <div class="app">
+    <header class="header">
+      <div class="brand"><img src="/images/logo.jpg" alt="logo"><h1>CrowdCare <span class="brand-name"></span></h1></div>
+      <nav>
+        <a href="/user_dashboard.html" class="active">Dashboard</a>
+        <a href="/certificate.html">Certificates</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </nav>
+    </header>
+
+    <div class="page">
+      <aside class="sidebar">
+        <div class="user">
+          <div class="avatar">👤</div>
+          <div>
+            <div class="brand-name" style="font-weight:700">Guest</div>
+            <div class="muted">Member</div>
+          </div>
+        </div>
+        <a class="active" href="/user_dashboard.html">My Tasks</a>
+        <a href="/certificate.html">My Certificates</a>
+      </aside>
+
+      <main class="main">
+        <div class="card dash-hero">
+          <div>
+            <h2>My Tasks</h2>
+            <div class="muted">Tasks assigned to you — upload proof once complete</div>
+          </div>
+          <div class="right">
+            <button class="btn secondary" onclick="location.href='/tasks.html'">Browse Tasks</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="taskList" class="grid-2"></div>
+        </div>
+
+        <div class="card">
+          <h3>Upload Proof</h3>
+          <form id="uploadForm" enctype="multipart/form-data">
+            <div class="form-field"><input type="text" name="user_task_id" placeholder="Your assigned task id" required></div>
+            <div class="form-field"><input type="file" name="proof" accept="image/*" required></div>
+            <div class="form-field"><button class="btn" type="submit">Upload Proof</button></div>
+          </form>
+          <div class="footer-note">After uploading, wait for organization to verify. Once verified, certificate can be issued.</div>
+        </div>
+
+        <div class="card">
+          <h3>Your Certificates</h3>
+          <div id="certificateList" class="card-grid"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

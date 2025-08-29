@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CrowdCare — Tasks</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page">
+  <div class="app">
+    <header class="header">
+      <div class="brand"><img src="/images/logo.jpg" alt="logo"><h1>CrowdCare</h1></div>
+      <nav>
+        <a href="/tasks.html" class="active">Tasks</a>
+        <a href="/login.html">Login</a>
+      </nav>
+    </header>
+
+    <div class="page">
+      <aside class="sidebar">
+        <div class="user">
+          <div class="avatar">📣</div>
+          <div>
+            <div class="brand-name">Explore</div>
+            <div class="muted">Available tasks</div>
+          </div>
+        </div>
+        <a href="/tasks.html">All Tasks</a>
+      </aside>
+
+      <main class="main">
+        <div class="card">
+          <h2>Open Tasks</h2>
+          <div id="openTasks" class="grid-3"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // small inline script to load open tasks
+    async function loadOpenTasks() {
+      const resp = await fetch('/api/task/open');
+      const tasks = resp.ok ? await resp.json() : [];
+      const el = document.getElementById('openTasks');
+      if (!el) return;
+      el.innerHTML = tasks.length ? tasks.map(t => `
+        <div class="task-card card">
+          <h4>${t.title}</h4>
+          <div class="muted">${t.description || ""}</div>
+          <div style="margin-top:10px">
+            <button class="btn small" onclick="applyTask(${t.id})">Apply</button>
+          </div>
+        </div>`).join('') : '<div class="muted">No tasks available</div>';
+    }
+    async function applyTask(task_id){
+      const user = JSON.parse(localStorage.getItem('crowdcare_user')||'null');
+      if(!user){ alert('Please login to apply'); location.href='/login.html'; return; }
+      const res = await fetch('/api/task/assign', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ user_id:user.id, task_id })});
+      const data = await res.json();
+      if(!res.ok) alert(data.message||'Error'); else { alert('Applied'); }
+    }
+    loadOpenTasks();
+  </script>
+</body>
+</html>
